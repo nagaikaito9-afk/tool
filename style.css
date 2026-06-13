@@ -1,0 +1,137 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Meiryo, sans-serif; }
+body { display: flex; height: 100vh; background-color: #f4f7f6; color: #333; overflow: hidden; }
+
+/* サイドバー */
+.sidebar { width: 270px; background-color: #2c3e50; color: white; display: flex; flex-direction: column; overflow-y: auto; }
+.sidebar h2 { padding: 20px; font-size: 1.2rem; text-align: center; background-color: #1a252f; margin-bottom: 10px; }
+.nav-btn { background: none; border: none; color: #ecf0f1; padding: 15px 20px; text-align: left; font-size: 1rem; cursor: pointer; transition: 0.2s; border-left: 5px solid transparent; }
+.nav-btn:hover { background-color: #34495e; }
+.nav-btn.active { background-color: #3498db; border-left-color: #ecf0f1; font-weight: bold; }
+
+/* メインコンテンツエリア */
+.main-area { flex: 1; padding: 30px; overflow-y: auto; }
+.tab-content { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+h3 { font-size: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-bottom: 20px; color: #2c3e50; }
+.desc { color: #7f8c8d; margin-bottom: 15px; font-size: 0.9rem; }
+
+/* 汎用UI部品 */
+input[type="text"], input[type="number"], input[type="date"], select, textarea { width: 100%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #bdc3c7; border-radius: 4px; font-size: 1rem; }
+button.action { background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+button.action:hover { filter: brightness(1.1); transform: translateY(-2px); }
+button.action:active { transform: translateY(0); }
+button.copy-btn { background-color: #95a5a6; padding: 6px 12px; font-size: 0.9rem; border-radius: 4px; border: none; color: white; cursor: pointer; transition: 0.2s;}
+button.copy-btn:hover { background-color: #7f8c8d; }
+
+.result-box { display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px dashed #bdc3c7; margin-top: 10px; word-break: break-all; }
+.result-text { font-size: 1.2rem; font-weight: bold; color: #e74c3c; }
+.box-section { border: 1px solid #eee; padding: 15px; border-radius: 8px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.graph-area { width: 100%; height: 400px; margin-top: 20px; border: 1px solid #ddd; background: #fff; border-radius: 4px;}
+
+/* === 電卓専用の美しいボタンデザイン === */
+.calc-grid-extended { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.calc-btn { 
+    border: none; border-radius: 4px; padding: 15px 5px; font-size: 1.1rem; 
+    font-weight: bold; cursor: pointer; transition: 0.2s; color: #fff; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+.calc-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.calc-btn:active { transform: translateY(0); }
+
+/* 個別の色設定 */
+.btn-num   { background: #f1f2f6; color: #2f3542; } /* 数字：白/グレー系 */
+.btn-op    { background: #ff7f50; } /* 演算(+-*/)：オレンジ */
+.btn-trig  { background: #9b59b6; } /* 三角関数：紫 */
+.btn-math  { background: #3498db; } /* 数学関数：青 */
+.btn-const { background: #1abc9c; } /* 定数(pi,e,i)：エメラルド */
+.btn-logic { background: #34495e; } /* 行列・論理：ダークネイビー */
+.btn-clear { background: #e74c3c; } /* クリア(C,DEL)：赤 */
+.btn-run   { background: #2ecc71; grid-column: span 4; font-size: 1.2rem; } /* 実行：緑 */
+
+/* === 世界の数字表用の巨大テーブルスタイル === */
+.table-container { width: 100%; overflow-x: auto; max-height: 600px; overflow-y: auto; border: 1px solid #ddd; background: #fff;}
+#numbers-table { border-collapse: collapse; white-space: nowrap; font-size: 0.9rem; }
+#numbers-table th { background: #34495e; color: white; padding: 10px; position: sticky; top: 0; z-index: 2; border: 1px solid #2c3e50; }
+#numbers-table td { padding: 8px 12px; border: 1px solid #ddd; text-align: center; }
+#numbers-table tr:nth-child(even) { background-color: #f9f9f9; }
+#numbers-table tr:hover { background-color: #e8f4f8; }
+
+/* 表の最後の2列（階乗、見て言って数）の幅を広くして折り返す */
+#numbers-table th:nth-last-child(1),
+#numbers-table td:nth-last-child(1),
+#numbers-table th:nth-last-child(2),
+#numbers-table td:nth-last-child(2) {
+    min-width: 500px;
+    white-space: normal;
+    word-break: break-all;
+    text-align: left;
+}
+/* ======================================================
+   📱 スマホ対応（レスポンシブデザイン）
+   ====================================================== */
+@media screen and (max-width: 768px) {
+    /* 画面を縦並びに変更 */
+    body {
+        flex-direction: column;
+    }
+    
+    /* サイドバーを上部の横スクロール（スワイプ）メニューに変更 */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch; /* スマホでのスクロールを滑らかに */
+        padding-bottom: 5px;
+    }
+    
+    /* スマホ画面を広く使うため、サイドバーのタイトルを非表示に */
+    .sidebar h2 {
+        display: none; 
+    }
+    
+    /* メニューボタンの形を「下線タブ」のようなデザインに変更 */
+    .nav-btn {
+        flex-shrink: 0; /* ボタンが潰れるのを防ぐ */
+        width: auto;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+        padding: 15px 20px;
+        text-align: center;
+    }
+    
+    .nav-btn.active {
+        border-left-color: transparent;
+        border-bottom-color: #3498db;
+        background-color: #1a252f;
+    }
+    
+    /* メインエリアの余白をスマホ向けに少し狭くする */
+    .main-area {
+        padding: 15px;
+    }
+
+    /* 左右2列のレイアウト（.grid-2）を縦1列に解除 */
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    /* 電卓のボタンを8列から4列に変更（数字キーが右下に綺麗にまとまります） */
+    .calc-grid-extended {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* タイマーの巨大文字が画面からはみ出さないように縮小 */
+    #time-disp {
+        font-size: 3.5rem !important;
+    }
+
+    /* ルーレット結果の文字サイズ調整 */
+    #roulette-res {
+        font-size: 2rem;
+    }
+}
